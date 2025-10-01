@@ -56,12 +56,14 @@ public class AppUserService {
 
     }
 
-    public String deleteUser(Long id) {
-        logger.debug("Deleting user with ID {}",id);
-        if(appUserRepository.existsById(id)){
+    public void deleteUser(Long id) {
+        logger.debug("Deleting user with ID {}", id);
+        if (appUserRepository.existsById(id)) {
             appUserRepository.deleteById(id);
-            return "User deleted successfully.";
+            logger.debug("Deleted user with ID {}", id);
+            return; // ✅ prevent throwing exception
         }
         throw new UserNotFoundException(id);
     }
+
 }

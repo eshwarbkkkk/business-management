@@ -2,11 +2,9 @@ package com.saasapp.business_management.controller;
 
 import com.saasapp.business_management.dto.AppUserDTO;
 import com.saasapp.business_management.entity.AppUser;
-import com.saasapp.business_management.exception.UserNotFoundException;
 import com.saasapp.business_management.service.AppUserService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
-import org.aspectj.bridge.IMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,9 +54,9 @@ public class AppUserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteUser(@PathVariable Long id){
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id){
         logger.info("DELETE request : Deleting user with ID {}",id);
-        String message = appUserService.deleteUser(id);
-        return ResponseEntity.ok(message);
+         appUserService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 }
