@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name = "app_user")
 public class AppUser {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,13 +19,18 @@ public class AppUser {
 
     @NotNull
     @Email
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
     private String email;
 
+    // ✅ Relationship with Business entity
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "business_id") // foreign key column
+    private Business business;
+
+    // ---- Getters & Setters ----
     public Long getId() {
         return id;
     }
-
     public void setId(Long id) {
         this.id = id;
     }
@@ -32,7 +38,6 @@ public class AppUser {
     public String getName() {
         return name;
     }
-
     public void setName(String name) {
         this.name = name;
     }
@@ -40,8 +45,14 @@ public class AppUser {
     public String getEmail() {
         return email;
     }
-
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Business getBusiness() {
+        return business;
+    }
+    public void setBusiness(Business business) {
+        this.business = business;
     }
 }

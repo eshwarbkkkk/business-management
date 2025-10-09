@@ -7,7 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class BusinessManagementApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(BusinessManagementApplication.class, args);
+
+        SpringApplication.run(BusinessManagementApplication.class, args);
 	}
 
 
