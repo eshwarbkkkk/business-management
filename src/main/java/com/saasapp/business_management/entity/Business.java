@@ -29,6 +29,11 @@ public class Business {
     @OneToMany(mappedBy = "business", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<AppUser> users = new ArrayList<>();
 
+    @OneToMany(mappedBy = "business", cascade = CascadeType.ALL)
+    private List<InventoryItem> inventoryItems;
+
+
+
     // ---- Getters & Setters ----
     public Long getId() {
         return id;
@@ -84,5 +89,13 @@ public class Business {
     }
     public void setUsers(List<AppUser> users) {
         this.users = users;
+    }
+
+    public List<InventoryItem> getInventoryItems() {
+        return inventoryItems;
+    }
+
+    public void setInventoryItems(List<InventoryItem> inventoryItems) {
+        this.inventoryItems = inventoryItems;
     }
 }

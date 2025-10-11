@@ -1,0 +1,10 @@
+package com.saasapp.business_management.repository;
+
+import com.saasapp.business_management.entity.InventoryItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface InventoryItemRepository extends JpaRepository<InventoryItem, Long> {
+    List<InventoryItem> findByBusinessId(Long businessId);
+}

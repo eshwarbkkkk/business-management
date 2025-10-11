@@ -1,26 +1,89 @@
-2025-10-08T22:56:41.242+05:30  INFO 29840 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : Starting BusinessControllerTest using Java 21.0.8 with PID 29840 (started by admin in D:\business-management\business-management)
-2025-10-08T22:56:41.259+05:30  INFO 29840 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : No active profile set, falling back to 1 default profile: "default"
-2025-10-08T22:56:45.506+05:30  WARN 29840 --- [business-management] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2025-10-11T13:05:49.681+05:30  INFO 26340 --- [business-management] [restartedMain] c.s.b.BusinessManagementApplication      : Starting BusinessManagementApplication using Java 21.0.8 with PID 26340 (D:\business-management\business-management\target\classes started by admin in D:\business-management\business-management)
+2025-10-11T13:05:49.693+05:30  INFO 26340 --- [business-management] [restartedMain] c.s.b.BusinessManagementApplication      : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T13:05:49.847+05:30  INFO 26340 --- [business-management] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-10-11T13:05:49.848+05:30  INFO 26340 --- [business-management] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-10-11T13:05:51.994+05:30  INFO 26340 --- [business-management] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-11T13:05:52.139+05:30  INFO 26340 --- [business-management] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 124 ms. Found 4 JPA repository interfaces.
+2025-10-11T13:05:53.481+05:30  INFO 26340 --- [business-management] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-11T13:05:53.528+05:30  INFO 26340 --- [business-management] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-11T13:05:53.528+05:30  INFO 26340 --- [business-management] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.46]
+2025-10-11T13:05:53.665+05:30  INFO 26340 --- [business-management] [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-11T13:05:53.666+05:30  INFO 26340 --- [business-management] [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3817 ms
+2025-10-11T13:05:54.091+05:30  INFO 26340 --- [business-management] [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-11T13:05:54.284+05:30  INFO 26340 --- [business-management] [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-10-11T13:05:54.373+05:30  INFO 26340 --- [business-management] [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-11T13:05:55.236+05:30  INFO 26340 --- [business-management] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-11T13:05:55.317+05:30  INFO 26340 --- [business-management] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-11T13:05:55.828+05:30  INFO 26340 --- [business-management] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@23c2500c
+2025-10-11T13:05:55.830+05:30  INFO 26340 --- [business-management] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-11T13:05:55.939+05:30  WARN 26340 --- [business-management] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-11T13:05:55.996+05:30  INFO 26340 --- [business-management] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.10
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-10-11T13:05:58.052+05:30  INFO 26340 --- [business-management] [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-11T13:05:58.496+05:30  INFO 26340 --- [business-management] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T13:05:59.427+05:30  WARN 26340 --- [business-management] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-11T13:05:59.489+05:30  WARN 26340 --- [business-management] [restartedMain] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: d6cdb93c-d3c2-43ea-a435-fec01bd55c5b
+Using generated security password: 02889fe8-d1f9-41be-bd90-39e3be33be1a
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-10-08T22:56:45.522+05:30  INFO 29840 --- [business-management] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-10-08T22:56:45.888+05:30  INFO 29840 --- [business-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2025-10-08T22:56:45.903+05:30  INFO 29840 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2025-10-08T22:56:45.903+05:30  INFO 29840 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2025-10-08T22:56:45.952+05:30  INFO 29840 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : Started BusinessControllerTest in 6.087 seconds (process running for 9.114)
-2025-10-08T23:09:04.970+05:30  INFO 27864 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : Starting BusinessControllerTest using Java 21.0.8 with PID 27864 (started by admin in D:\business-management\business-management)
-2025-10-08T23:09:04.970+05:30  INFO 27864 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : No active profile set, falling back to 1 default profile: "default"
-2025-10-08T23:09:07.400+05:30  WARN 27864 --- [business-management] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2025-10-11T13:05:59.503+05:30  INFO 26340 --- [business-management] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-11T13:06:00.871+05:30  INFO 26340 --- [business-management] [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2025-10-11T13:06:00.938+05:30  INFO 26340 --- [business-management] [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-10-11T13:06:00.960+05:30  INFO 26340 --- [business-management] [restartedMain] c.s.b.BusinessManagementApplication      : Started BusinessManagementApplication in 12.578 seconds (process running for 14.128)
+2025-10-11T13:06:20.219+05:30  INFO 26340 --- [business-management] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-11T13:06:20.221+05:30  INFO 26340 --- [business-management] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-11T13:06:20.225+05:30  INFO 26340 --- [business-management] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2025-10-11T13:06:22.891+05:30  INFO 26340 --- [business-management] [http-nio-8080-exec-10] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 1698 ms
+2025-10-11T13:06:50.736+05:30  WARN 26340 --- [business-management] [http-nio-8080-exec-5] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.RuntimeException: Item not found]
+2025-10-11T13:08:27.372+05:30  INFO 26340 --- [business-management] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-10-11T13:08:27.381+05:30  INFO 26340 --- [business-management] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-10-11T13:08:27.392+05:30  INFO 26340 --- [business-management] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-10-11T13:08:27.398+05:30  INFO 26340 --- [business-management] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-10-11T13:08:27.403+05:30  INFO 26340 --- [business-management] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-10-11T14:22:56.377+05:30  INFO 10604 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Starting InventoryControllerTest using Java 21.0.8 with PID 10604 (started by admin in D:\business-management\business-management)
+2025-10-11T14:22:56.382+05:30  INFO 10604 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T14:23:00.774+05:30  WARN 10604 --- [business-management] [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: 79967162-b72b-43a0-83fe-1ea0d5b07b42
+Using generated security password: 5152a944-9183-47b9-af18-844041254550
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-10-08T23:09:07.415+05:30  INFO 27864 --- [business-management] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2025-10-08T23:09:08.104+05:30  INFO 27864 --- [business-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2025-10-08T23:09:08.104+05:30  INFO 27864 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2025-10-08T23:09:08.104+05:30  INFO 27864 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2025-10-08T23:09:08.135+05:30  INFO 27864 --- [business-management] [main] c.s.b.controller.BusinessControllerTest  : Started BusinessControllerTest in 3.812 seconds (process running for 5.533)
+2025-10-11T14:23:00.778+05:30  INFO 10604 --- [business-management] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-11T14:23:01.208+05:30  INFO 10604 --- [business-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-10-11T14:23:01.208+05:30  INFO 10604 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-10-11T14:23:01.213+05:30  INFO 10604 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2025-10-11T14:23:01.256+05:30  INFO 10604 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Started InventoryControllerTest in 6.149 seconds (process running for 8.723)
+2025-10-11T14:31:07.241+05:30  INFO 20564 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Starting InventoryControllerTest using Java 21.0.8 with PID 20564 (started by admin in D:\business-management\business-management)
+2025-10-11T14:31:07.246+05:30  INFO 20564 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T14:31:11.024+05:30  WARN 20564 --- [business-management] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 09de6010-d56e-47d8-872f-cf51def3f70a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-11T14:31:11.040+05:30  INFO 20564 --- [business-management] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-11T14:31:11.375+05:30  INFO 20564 --- [business-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-10-11T14:31:11.378+05:30  INFO 20564 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-10-11T14:31:11.378+05:30  INFO 20564 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2025-10-11T14:31:11.416+05:30  INFO 20564 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Started InventoryControllerTest in 5.023 seconds (process running for 7.347)
+2025-10-11T14:37:28.621+05:30  INFO 3204 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Starting InventoryControllerTest using Java 21.0.8 with PID 3204 (started by admin in D:\business-management\business-management)
+2025-10-11T14:37:28.621+05:30  INFO 3204 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : No active profile set, falling back to 1 default profile: "default"
+2025-10-11T14:37:32.597+05:30  WARN 3204 --- [business-management] [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c8d8941f-9099-40c9-9302-bab602200c0c
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-11T14:37:32.611+05:30  INFO 3204 --- [business-management] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2025-10-11T14:37:32.885+05:30  INFO 3204 --- [business-management] [main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2025-10-11T14:37:32.885+05:30  INFO 3204 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2025-10-11T14:37:32.897+05:30  INFO 3204 --- [business-management] [main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 12 ms
+2025-10-11T14:37:32.940+05:30  INFO 3204 --- [business-management] [main] c.s.b.c.InventoryControllerTest          : Started InventoryControllerTest in 5.294 seconds (process running for 7.752)
