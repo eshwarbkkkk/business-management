@@ -21,5 +21,19 @@ public class InventoryItem {
     @JoinColumn(name = "business_id")
     private Business business;
 
+    public InventoryItem() {
+    }
+
+    // (Optional) you can add a full-args constructor for testing convenience
+    public InventoryItem(Long id, String itemName, String skuCode, int quantity,
+                         double pricePerUnit, int reorderLevel, Business business) {
+        this.id = id;
+        this.itemName = itemName;
+        this.skuCode = skuCode;
+        this.quantity = quantity;
+        this.pricePerUnit = pricePerUnit;
+        this.reorderLevel = reorderLevel;
+        this.business = business;
+    }
 
 }

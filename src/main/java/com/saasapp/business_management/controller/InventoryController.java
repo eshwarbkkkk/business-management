@@ -1,6 +1,7 @@
 package com.saasapp.business_management.controller;
 
 import com.saasapp.business_management.dto.InventoryItemDTO;
+import com.saasapp.business_management.service.InventoryAnalyticsService;
 import com.saasapp.business_management.service.InventoryService;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
@@ -11,8 +12,22 @@ import java.util.List;
 public class InventoryController {
 
     private final InventoryService service;
+    private final InventoryAnalyticsService analyticsService;
 
-    public InventoryController(InventoryService service) { this.service = service; }
+    public InventoryController(InventoryService service, InventoryAnalyticsService analyticsService) {
+        this.service = service;
+        this.analyticsService = analyticsService;
+    }
+
+    @GetMapping("/analytics/{businessId}/total-value")
+    public ResponseEntity<Double> getTotalStockValue(@PathVariable Long businessId) {
+        return ResponseEntity.ok(analyticsService.calculateTotalStockValue(businessId));
+    }
+
+    @GetMapping("/analytics/{businessId}/low-stock")
+    public ResponseEntity<List<InventoryItemDTO>> getLowStockItems(@PathVariable Long businessId) {
+        return ResponseEntity.ok(analyticsService.getLowStockItems(businessId));
+    }
 
     @PostMapping
     public ResponseEntity<InventoryItemDTO> create(@RequestBody InventoryItemDTO dto) {
