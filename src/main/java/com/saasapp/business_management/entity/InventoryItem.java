@@ -12,7 +12,7 @@ public class InventoryItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @NotBlank(message = "Business name is required")
+    @NotBlank(message = "Item name is required")
     private String itemName;
     private String skuCode;
     @Min(value = 0,message = "Quantity cannot be negative")
