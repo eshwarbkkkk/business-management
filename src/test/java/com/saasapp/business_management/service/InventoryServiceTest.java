@@ -8,6 +8,8 @@ import com.saasapp.business_management.repository.InventoryItemRepository;
 import com.saasapp.business_management.service.InventoryServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.platform.commons.logging.Logger;
+import org.junit.platform.commons.logging.LoggerFactory;
 import org.mockito.*;
 
 import java.util.*;

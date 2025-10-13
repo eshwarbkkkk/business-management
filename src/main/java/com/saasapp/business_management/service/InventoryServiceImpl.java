@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
 @Service
 public class InventoryServiceImpl implements InventoryService {
 
+
+
     private final InventoryItemRepository repo;
     private final BusinessRepository businessRepo;
 

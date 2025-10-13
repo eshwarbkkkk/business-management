@@ -3,6 +3,7 @@ package com.saasapp.business_management.controller;
 import com.saasapp.business_management.dto.InventoryItemDTO;
 import com.saasapp.business_management.service.InventoryAnalyticsService;
 import com.saasapp.business_management.service.InventoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -30,7 +31,7 @@ public class InventoryController {
     }
 
     @PostMapping
-    public ResponseEntity<InventoryItemDTO> create(@RequestBody InventoryItemDTO dto) {
+    public ResponseEntity<InventoryItemDTO> create( @Valid @RequestBody InventoryItemDTO dto) {
         return new ResponseEntity<>(service.createInventoryItem(dto), HttpStatus.CREATED);
     }
 

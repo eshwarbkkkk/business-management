@@ -4,14 +4,18 @@ import com.saasapp.business_management.dto.BusinessDTO;
 import com.saasapp.business_management.entity.Business;
 import com.saasapp.business_management.exception.BusinessNotFoundException;
 import com.saasapp.business_management.repository.BusinessRepository;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
 public class BusinessServiceImpl implements BusinessService {
+
+//    private static final Logger logger = (Logger) LoggerFactory.getLogger(BusinessService.class);
 
     @Autowired
     private BusinessRepository businessRepository;

@@ -1,6 +1,8 @@
 package com.saasapp.business_management.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,9 +12,10 @@ public class InventoryItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @NotBlank(message = "Business name is required")
     private String itemName;
     private String skuCode;
+    @Min(value = 0,message = "Quantity cannot be negative")
     private  int quantity;
     private  double pricePerUnit;
     private  int reorderLevel;

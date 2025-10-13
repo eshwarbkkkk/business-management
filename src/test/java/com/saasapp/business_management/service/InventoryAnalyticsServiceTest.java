@@ -4,12 +4,15 @@ import com.saasapp.business_management.entity.Business;
 import com.saasapp.business_management.entity.InventoryItem;
 import com.saasapp.business_management.repository.InventoryItemRepository;
 import org.junit.jupiter.api.*;
+import org.junit.platform.commons.logging.Logger;
+import org.junit.platform.commons.logging.LoggerFactory;
 import org.mockito.*;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class InventoryAnalyticsServiceTest {
+//    private static final Logger logger = LoggerFactory.getLogger(BusinessService.class);
 
     @Mock
     private InventoryItemRepository repository;

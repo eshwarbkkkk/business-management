@@ -20,6 +20,8 @@ import static org.mockito.Mockito.*;
 
 class BusinessServiceTest {
 
+
+
     @Mock
     private BusinessRepository businessRepository;
 
@@ -103,6 +105,13 @@ class BusinessServiceTest {
 
         verify(businessRepository, times(1)).deleteById(1L);
     }
+
+    @Test
+    void testGetBusinessById_NotFound() {
+        when(businessRepository.findById(1L)).thenReturn(Optional.empty());
+        assertThrows(BusinessNotFoundException.class, () -> businessService.getBusinessById(1L));
+    }
+
 
     @Test
     void testDeleteBusiness_NotFound() {

@@ -3,6 +3,8 @@ package com.saasapp.business_management.service;
 import com.saasapp.business_management.dto.InventoryItemDTO;
 import com.saasapp.business_management.entity.InventoryItem;
 import com.saasapp.business_management.repository.InventoryItemRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,6 +12,9 @@ import java.util.stream.Collectors;
 
 @Service
 public class InventoryAnalyticsService {
+
+//    private static final Logger logger = LoggerFactory.getLogger(BusinessService.class);
+
     private final InventoryItemRepository repository;
 
     public InventoryAnalyticsService(InventoryItemRepository repository){
