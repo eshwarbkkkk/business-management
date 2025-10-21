@@ -15,13 +15,18 @@ import java.util.stream.Collectors;
 @Service
 public class BusinessServiceImpl implements BusinessService {
 
-//    private static final Logger logger = (Logger) LoggerFactory.getLogger(BusinessService.class);
+//   private static final Logger logger = (Logger) LoggerFactory.getLogger(BusinessService.class);
 
+
+    private final BusinessRepository businessRepository;
     @Autowired
-    private BusinessRepository businessRepository;
+    public BusinessServiceImpl(BusinessRepository businessRepository){
+        this.businessRepository=businessRepository;
+    }
 
     @Override
     public BusinessDTO createBusiness(BusinessDTO businessDTO) {
+//        logger.info("Creating new Business");
         Business business = mapToEntity(businessDTO);
         Business saved = businessRepository.save(business);
         return mapToDTO(saved);

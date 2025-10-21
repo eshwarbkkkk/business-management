@@ -40,9 +40,9 @@ public class InventoryController {
         return ResponseEntity.ok(service.getInventoryItemById(id));
     }
 
-    @GetMapping("/business/{businessId}")
-    public ResponseEntity<List<InventoryItemDTO>> getByBusiness(@PathVariable Long businessId) {
-        return ResponseEntity.ok(service.getAllInventoryItemsByBusiness(businessId));
+    @GetMapping("/business/{itemId}")
+    public ResponseEntity<List<InventoryItemDTO>> getByBusiness(@PathVariable Long itemId) {
+        return ResponseEntity.ok(service.getAllInventoryItemsByBusiness(itemId));
     }
 
     @PutMapping("/{id}")
