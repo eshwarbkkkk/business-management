@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Min;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,8 +19,47 @@ import java.util.stream.Collectors;
 public class AppUserService {
 
     private static final Logger logger = LoggerFactory.getLogger(AppUserService.class);
-    @Autowired
+
     private AppUserRepository appUserRepository;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    @Autowired
+    public AppUserService(AppUserRepository appUserRepository){
+        this.appUserRepository = appUserRepository;
+    }
+    public String signup(String name, String email, String password){
+        if (appUserRepository.findByEmail(email).isPresent()){
+            return "Email already registered";
+        }
+        AppUser user = new AppUser();
+        user.setName(name);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        appUserRepository.save(user);
+        return "Signup successful for: "+name;
+    }
+
+    public String login(String email,String password){
+//        return appUserRepository.findByEmail(email)
+//                .map(user -> passwordEncoder.matches(password, user.getPassword()))
+//                ? "Login successful for: " + user.getName()
+//                : " Invalid passowrd!")
+//        .orElse("User not found!");
+
+         Optional<AppUser> user = appUserRepository.findByEmail(email);
+         if(user.isPresent()){
+             if(passwordEncoder.matches(password,user.get().getPassword())){
+                 return "Login successgul for: "+user.get().getName();
+             }
+             else{
+                 return "Invalid password!";
+             }
+         }else{
+             return " User not found! ";
+         }
+    }
+
+
     private AppUserDTO convertToDTO(AppUser user){
         return new AppUserDTO(user.getId(),user.getName(),user.getEmail());
     }

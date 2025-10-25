@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -23,6 +24,8 @@ public class AppUserController {
 
     @Autowired
     private AppUserService appUserService;
+
+
 
     @GetMapping
     public ResponseEntity<List<AppUserDTO>> getAllUsers(){

@@ -22,6 +22,10 @@ public class AppUser {
     @Column(name = "email", unique = true)
     private String email;
 
+    @NotEmpty
+    @Column(name = "password")
+    private String password;
+
     // ✅ Relationship with Business entity
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "business_id") // foreign key column
@@ -54,5 +58,13 @@ public class AppUser {
     }
     public void setBusiness(Business business) {
         this.business = business;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }
