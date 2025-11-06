@@ -76,7 +76,7 @@ public class AppUserService {
     public AppUserDTO getUserById(@Min(value = 1) Long id) {
         logger.debug("Fetching user by ID : {}",id);
         Optional<AppUser> user = appUserRepository.findById(id);
-        return convertToDTO(user.orElseThrow(()->new UserNotFoundException(id)));
+        return convertToDTO(user.orElseThrow(()->new UserNotFoundException("User not found with this Id: "+id)));
     }
 
     public AppUserDTO createUser(AppUser user) {
@@ -92,7 +92,7 @@ public class AppUserService {
                     user.setEmail(userDetails.getEmail());
                     return convertToDTO(appUserRepository.save(user));
                 })
-                .orElseThrow(()->new UserNotFoundException(id));
+                .orElseThrow(()->new UserNotFoundException("User not found with this Id: "+id));
 
     }
 
@@ -103,7 +103,11 @@ public class AppUserService {
             logger.debug("Deleted user with ID {}", id);
             return; // ✅ prevent throwing exception
         }
-        throw new UserNotFoundException(id);
+        throw new UserNotFoundException("User not found with this id: "+id);
+    }
+
+    public boolean checkPassword(String raw, String encoded) {
+        return passwordEncoder.matches(raw, encoded);
     }
 
 }
